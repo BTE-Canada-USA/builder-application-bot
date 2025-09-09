@@ -1,0 +1,23 @@
+services:
+  node:
+    image: node:22.13.1
+    working_dir: "/home/node/app"
+    environment:
+      PROD_DB_HOSTNAME: "database"
+    depends_on:
+      - database
+    volumes:
+      - .:/home/node/app
+    command: "npm start"
+  database:
+    image: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: "password"
+      MARIADB_DATABASE: "discord_applications"
+    ports:
+      - "3306:3306"
+    volumes:
+      - maria_volume:/var/lib/mysql
+
+volumes:
+  maria_volume:

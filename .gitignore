@@ -1,0 +1,6 @@
+node_modules
+.env
+.idea/
+*/**/*.js
+!src/db/migrations/*.js
+!src/db/models/config.js

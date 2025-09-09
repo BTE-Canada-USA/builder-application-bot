@@ -1,0 +1,38 @@
+{
+    "name": "bte-use-application-bot",
+    "version": "1.0.0",
+    "description": "",
+    "main": "src/app.js",
+    "scripts": {
+        "compile": "tsc",
+        "postcompile": "npm run migrate",
+        "prestart": "npm run compile",
+        "start": "node src/app.js",
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "predeploy": "npm run compile",
+        "deploy": "node src/deploy.js",
+        "migrate": "npx sequelize-cli db:migrate"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@types/node": "^22.10.10",
+        "@types/validator": "^13.12.2",
+        "sequelize-cli": "^6.6.2",
+        "typescript": "^5.7.3"
+    },
+    "dependencies": {
+        "discord.js": "^14.17.3",
+        "dotenv": "^16.4.7",
+        "mariadb": "^3.4.0",
+        "reflect-metadata": "^0.2.2",
+        "sequelize": "^6.37.5",
+        "sequelize-typescript": "^2.1.6"
+    },
+    "overrides": {
+        "sequelize-typescript": {
+            "glob": "10.3.10"
+        }
+    }
+}
